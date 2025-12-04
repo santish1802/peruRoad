@@ -1,0 +1,237 @@
+/* =====================================================
+   GLOBAL STYLES - PERUROAD Taller
+   ===================================================== */
+
+/* ---------- VARIABLES DE COLOR ---------- */:root {
+
+	/* 🎨 Paleta oficial de PeruRoad */
+	--rk-dark: #352163;
+	--rk-light: #ffffff;
+	--rk-white: #ffffff;
+	--rk-accent-red: #ff4757;
+	--rk-accent-orange: #ffa502;
+	--rk-accent-green: #4cd137;
+	--rk-purple: #667eea;
+	--rk-gray-light: #dddfe3;     /* 🔄 Mapeo de compatibilidad */
+	--color-bg: var(--rk-light);
+	--color-primary: var(--rk-purple);
+	--color-secondary: var(--rk-dark);
+	--color-accent: var(--rk-accent-orange);
+	--color-danger: var(--rk-accent-red);
+	--color-success: var(--rk-accent-green);
+	--color-dark: var(--rk-dark);
+	--color-light: var(--rk-white);
+}
+
+/* ---------- RESET ---------- */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+body {
+	font-family: 'Poppins', 'Segoe UI', Arial, sans-serif;
+	background-color: var(--color-bg);
+	color: var(--color-dark);
+	min-height: 100vh;
+}
+
+/* ---------- NAVBAR SUPERIOR ---------- */
+.navbar {
+	background: linear-gradient(135deg, var(--rk-purple), var(--rk-dark));
+	padding: 0.8rem 1.5rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	color: var(--rk-white);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.navbar .brand {
+	font-weight: 600;
+	font-size: 1.4rem;
+	color: var(--rk-white);
+	letter-spacing: 0.5px;
+}
+.navbar .user-info {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: var(--rk-white);
+	font-weight: 500;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	height: 100vh;
+	width: 80px;
+	background-color: var(--rk-dark);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 1rem;
+	z-index: 100;
+}
+.sidebar .logo {
+	font-weight: bold;
+	color: var(--rk-white);
+	font-size: 1.4rem;
+	margin-bottom: 2rem;
+}
+.sidebar .nav-icon {
+	color: #cfcbe4;
+	font-size: 1.5rem;
+	margin: 1rem 0;
+	text-decoration: none;
+	transition: all 0.2s ease;
+}
+.sidebar .nav-icon:hover {
+	color: var(--rk-accent-orange);
+}
+.sidebar .nav-icon.active {
+	color: var(--rk-purple);
+}
+.sidebar .nav-icon:hover {
+	color: var(--rk-white);
+}
+.sidebar .nav-icon.active {
+	color: var(--rk-dark);
+	background-color: var(--rk-white);
+	border-radius: 10px;
+	padding: 15px;
+	margin: 5px 0;
+}
+.sidebar .bottom-icon {
+	margin-top: auto;
+	margin-bottom: 10px;
+}
+
+/* ---------- CONTENEDOR PRINCIPAL ---------- */
+.main-content {
+	margin-left: 80px;
+	padding: 2rem;
+	background-color: var(--rk-light);
+}
+
+/* ---------- BOTONES ---------- */
+.btn {
+	border-radius: 6px;
+	padding: 0.45rem 0.9rem;
+	font-weight: 500;
+	border: none;
+	transition: all 0.2s ease;
+}
+.btn-primary {
+	background-color: var(--rk-purple);
+	color: var(--rk-white);
+}
+.btn-primary:hover {
+	background-color: var(--rk-dark);
+}
+.btn-danger {
+	background-color: var(--rk-accent-red);
+	color: #fff;
+}
+.btn-success {
+	background-color: var(--rk-accent-green);
+	color: #fff;
+}
+.btn-secondary {
+	background-color: var(--rk-gray-light);
+	color: var(--rk-dark);
+}
+.btn-secondary:hover {
+	background-color: var(--rk-dark);
+	color: var(--rk-white);
+}
+
+/* ---------- TABLAS ---------- */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	background-color: var(--rk-white);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.table th {
+	background-color: var(--rk-purple);
+	color: var(--rk-white);
+	padding: 0.75rem;
+	text-align: left;
+}
+.table td {
+	padding: 0.75rem;
+	border-bottom: 1px solid var(--rk-gray-light);
+}
+.table tr:hover {
+	background-color: #f4f2fa;
+}
+
+/* ---------- PESTAÑAS ---------- */
+.nav-tabs {
+	border-bottom: 2px solid var(--rk-purple);
+}
+.nav-tabs .nav-link {
+	border: none;
+	color: var(--rk-dark);
+	padding: 0.6rem 1rem;
+	font-weight: 500;
+	transition: 0.2s;
+}
+.nav-tabs .nav-link.active {
+	color: var(--rk-purple);
+	border-bottom: 3px solid var(--rk-purple);
+}
+
+/* ---------- ALERTAS ---------- */
+.alert-info {
+	background-color: rgba(102, 126, 234, 0.15);
+	border-left: 4px solid var(--rk-purple);
+	color: var(--rk-dark);
+}
+.alert-warning {
+	background-color: rgba(255, 165, 2, 0.15);
+	border-left: 4px solid var(--rk-accent-orange);
+	color: var(--rk-dark);
+}
+
+/* ---------- UTILIDADES ---------- */
+.text-center {
+	text-align: center;
+}
+.text-end {
+	text-align: right;
+}
+.mt-3 {
+	margin-top: 1rem;
+}
+.mt-4 {
+	margin-top: 1.5rem;
+}
+.mb-3 {
+	margin-bottom: 1rem;
+}
+.p-3 {
+	padding: 1rem;
+}
+.rounded {
+	border-radius: 6px;
+}
+.shadow-sm {
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- FORMULARIOS ---------- */
+.form-control:focus, .form-select:focus {
+	border-color: var(--rk-purple);
+	box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25);
+}
+
+/* ---------- DIVISORES ---------- */
+.section-divider {
+	border-top: 2px solid var(--rk-gray-light);
+	margin: 25px 0;
+}

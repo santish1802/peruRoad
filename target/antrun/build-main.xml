@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="maven-antrun-" default="main">
+  <target name="main">
+    <delete failonerror="false" dir="E:\Accesos\Documentos\UTP\WEB2\peruRoad\target/peruRoad-1.0-SNAPSHOT" />
+  </target>
+</project>

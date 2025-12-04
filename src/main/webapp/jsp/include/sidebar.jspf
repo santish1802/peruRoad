@@ -1,0 +1,64 @@
+<%@ page pageEncoding="UTF-8" %>
+<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+
+<div class="sidebar">
+    <div class="logo">P.<br>Road</div>
+
+    <%-- Detectamos la ruta REAL aunque haya forward --%>
+    <c:set var="rutaActual" value="${requestScope['jakarta.servlet.forward.request_uri']}" />
+
+    <%-- Si viene vacío, usamos el requestURI normal --%>
+    <c:if test="${empty rutaActual}">
+        <c:set var="rutaActual" value="${pageContext.request.requestURI}" />
+    </c:if>
+
+    <!-- DASHBOARD -->
+    <a href="${pageContext.request.contextPath}/dashboard"
+       class="nav-icon ${fn:endsWith(rutaActual, '/dashboard') ? 'active' : ''}"
+       title="Dashboard">
+        <i class="bi bi-speedometer2"></i>
+    </a>
+
+    <!-- LISTA DE ÓRDENES -->
+    <a href="${pageContext.request.contextPath}/taller/lista"
+       class="nav-icon ${fn:endsWith(rutaActual, '/taller/lista') ? 'active' : ''}"
+       title="Órdenes de Trabajo">
+        <i class="bi bi-tools"></i>
+    </a>
+
+    <!-- EN PROCESO -->
+    <a href="${pageContext.request.contextPath}/taller/en-proceso"
+       class="nav-icon ${fn:endsWith(rutaActual, '/taller/en-proceso') ? 'active' : ''}"
+       title="En Proceso">
+        <i class="bi bi-gear-wide-connected"></i>
+    </a>
+
+    <!-- VEHÍCULOS -->
+    <a href="${pageContext.request.contextPath}/vehiculos"
+       class="nav-icon ${fn:endsWith(rutaActual, '/vehiculos') ? 'active' : ''}"
+       title="Vehículos">
+        <i class="bi bi-truck-flatbed"></i>
+    </a>
+
+    <!-- INVENTARIO -->
+    <a href="${pageContext.request.contextPath}/stock"
+       class="nav-icon ${fn:endsWith(rutaActual, '/stock') ? 'active' : ''}"
+       title="Inventario">
+        <i class="bi bi-box-seam"></i>
+    </a>
+
+    <!-- TÉCNICOS -->
+    <a href="${pageContext.request.contextPath}/reportes"
+       class="nav-icon ${fn:endsWith(rutaActual, '/reportes') ? 'active' : ''}"
+       title="Técnicos">
+        <i class="bi bi-person-badge"></i>
+    </a>
+
+    <!-- SEDES -->
+    <a href="${pageContext.request.contextPath}/sedes"
+       class="nav-icon bottom-icon ${fn:endsWith(rutaActual, '/sedes') ? 'active' : ''}"
+       title="Sedes">
+        <i class="bi bi-geo-alt"></i>
+    </a>
+</div>
